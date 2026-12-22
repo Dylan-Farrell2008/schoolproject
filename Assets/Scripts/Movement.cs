@@ -12,6 +12,7 @@ public class Movement : MonoBehaviour
     {
         moveDir = new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical"));
         moveDir = new Vector2(moveDir.x * speed,moveDir.y * speed);
+        moveDir = moveDir * Time.deltaTime;
     }
 
     private void FixedUpdate()
