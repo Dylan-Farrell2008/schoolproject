@@ -18,11 +18,11 @@ public class door : MonoBehaviour
     }
 
     bool moving = false;
-    void Update()
+    void FixedUpdate()
     {
         if(moving == true)
         {
-            transform.position = Vector3.Lerp(transform.position, openPos, 10 * Time.deltaTime);
+            transform.position = Vector3.Lerp(transform.position, openPos, 4 * Time.deltaTime);
         }
     }
 }

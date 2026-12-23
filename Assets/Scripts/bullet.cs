@@ -46,7 +46,7 @@ public class bulletmovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.tag == "Block")
+        if(other.tag == "Block" | other.tag == "Crate")
         {
             Destroy(this.gameObject);
             return;

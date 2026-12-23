@@ -8,6 +8,7 @@ TagManager:
   - Wall
   - Portal
   - Block
+  - Segment
   layers:
   - Default
   - TransparentFX
