@@ -20,6 +20,12 @@ public class Movement : MonoBehaviour
                 timeElapsed = 0.0f;
             };
         };
+
+        if (Input.GetKey("escape"))
+        {
+            Application.Quit();
+        };
+
         moveDir = new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical"));
         moveDir = new Vector2(moveDir.x * speed,moveDir.y * speed);
         moveDir = moveDir * Time.deltaTime;

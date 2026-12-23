@@ -7,14 +7,15 @@ TagManager:
   - Crate
   - Wall
   - Portal
+  - Block
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Bullet
   - Water
   - UI
-  - 
+  - Player
   - 
   - 
   - 

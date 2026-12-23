@@ -46,6 +46,11 @@ public class bulletmovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if(other.tag == "Block")
+        {
+            Destroy(this.gameObject);
+            return;
+        }
         if(other.tag == "Wall")
         {
             int intVal = (int)colour;
