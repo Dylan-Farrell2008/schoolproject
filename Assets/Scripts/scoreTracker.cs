@@ -8,6 +8,6 @@ public class scoreTracker : MonoBehaviour
     public void updateScore(int adding)
     {
         score += adding;
-        text.text = "Score + " + adding.ToString();
+        text.text = "Score : " + score.ToString();
     }
 }
