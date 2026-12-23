@@ -5,26 +5,28 @@ public class bulletmovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    float timeAlive = 0.0f;
 
     enum type{
         ORANGE,
         BLUE
     };
 
+    public GameObject portal;
     type colour;
+    public float speed = 5.0f;
 
     void FixedUpdate()
     {
-        Vector3 moveDir = new Vector3(0,1,0) * Time.deltaTime;
+        Vector3 moveDir = new Vector3(0,1 * speed,0) * Time.deltaTime;
         transform.Translate(moveDir);
+        timeAlive += Time.deltaTime;
+        if(timeAlive >= 10.0)
+        {
+            Destroy(this.gameObject);
+        };
     }
     public void portalType(int colourI)
     {
@@ -44,6 +46,13 @@ public class bulletmovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("destroy");
+        if(other.tag == "Wall")
+        {
+            int intVal = (int)colour;
+            GameObject newPortal = Instantiate(portal, transform.position, transform.rotation);
+            newPortal.GetComponent<portals>().setup(intVal);
+            Destroy(this.gameObject);
+        }
+
     }
 }
